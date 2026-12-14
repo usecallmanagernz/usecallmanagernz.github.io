@@ -11,7 +11,12 @@
     <link rel="stylesheet" href="includes/prettify.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <style>
+      main > article table {
+          width: 100%;
+      }
+
       main > article table tr td {
+          width: 50%;
           vertical-align: top;
       }
 
@@ -87,144 +92,144 @@
         <div class="horizontal-rule"></div>
         The patch provides the following features required by the Cisco IP phones that are not available in standard Asterisk.<br>
         <br>
-        <table width="100%">
+        <table>
           <tbody>
             <tr>
-              <td width="50%">
+              <td>
                 <h2>Busy Lamp Field</h2>
                 Support for busy-lamp-field using unsolicited notifications as the phones do not subscribe to hints. Extensions to PIDF XML support allow representation of ringing and Do Not Disturb states.
               </td>
-              <td width="50%">
+              <td>
                 <h2>Off Hook Notification</h2>
                 When taken off-hook the phone will show as being in-use prior to making a call.
               </td>
             </tr>
             <tr>
-              <td width="50%">
+              <td>
                 <h2>Call Forward Synchronization</h2>
                 The Call Forward target is recorded in Asterisk and is set back on the phone when it registers. It is also stored in Asterisk's database and will persist across restarts.
               </td>
-              <td width="50%">
+              <td>
                 <h2>Do Not Disturb Synchronization</h2>
                 Publish requests from the phone to change the Do Not Disturb state is now handled by Asterisk and will be set back on the phone when it registers. It is also stored in Asterisk's database and will persist across restarts.
               </td>
             </tr>
             <tr>
-              <td width="50%">
+              <td>
                 <h2>Ad-Hoc Conferencing</h2>
                 Dynamic server-side conferences can be created allowing more than 3 participants. Other Cisco phones can be made administrators when they join the conference.
               </td>
-              <td width="50%">
+              <td>
                 <h2>Conference Management</h2>
                 Participants in ad-hoc conferences can be added, viewed, muted or removed from the conference by any of the conference administrators.
               </td>
             </tr>
             <tr>
-              <td width="50%">
+              <td>
                 <h2>Call Parking</h2>
                 Both Park and Park Monitor methods are supported allowing single button parking. The parking extension is displayed on the phone's screen.
               </td>
-              <td width="50%">
+              <td>
                 <h2>Hunt Group Login</h2>
                 Hunt-group login state is recorded in Asterisk and made available to the dial-plan. It will be set back on the phone when it registers. It is also stored in Asterisk's database and will persists across restarts.
               </td>
             </tr>
             <tr>
-              <td width="50%">
+              <td>
                 <h2>Immediate Divert</h2>
                 Incoming calls can be sent a busy signal, connected calls can be diverted to specific extension.
               </td>
-              <td width="50%">
+              <td>
                 <h2>Call Recording</h2>
                 Call recording can be initiated from the phone and does not require Asterisk to be in the media path.
               </td>
             </tr>
             <tr>
-              <td width="50%">
+              <td>
                 <h2>Multiple Lines</h2>
                 Support for multiple lines using bulk-registration as the phones only register their first line. Additional secondary lines are automatically registered.
               </td>
-              <td width="50%">
+              <td>
                 <h2>Call Pickup Notification</h2>
                 Display the from and to caller-ID numbers and play a beep tone when there an incoming call available for pickup on another phone.
               </td>
             </tr>
             <tr>
-              <td width="50%">
+              <td>
                 <h2>RTP Streaming</h2>
                 Stream audio to multiple phones either via unicast or multicast RTP.
               </td>
-              <td width="50%">
+              <td>
                 <h2>Command Line</h2>
                 Call Forward, Do Not Disturb and Hunt Group Login states can be changed using Asterisk CLI. Changes will automatically update the phone.
               </td>
             </tr>
             <tr>
-              <td width="50%">
+              <td>
                 <h2>Device Secuirty</h2>
                 Phones can load X509 certificates to verify SIP-TLS and HTTPS connections.
               </td>
-              <td width="50%">
+              <td>
                 <h2>Fail-over</h2>
                 Phones can automatically switch to a standby Asterisk if the connection to the primary fails. When the primary Asterisk becomes available the phone will revert back.
               </td>
             </tr>
             <tr>
-              <td width="50%">
+              <td>
                 <h2>VPN Connection</h2>
                 Phone can connect to an OpenConnect Server VPN either automatically or on-demand.
               </td>
-              <td width="50%">
+              <td>
                 <h2>SIPPEER Options</h2>
                 Call Forward, Do Not Disturb and Hunt Group Login states can be queried and set using this function. Changing the value automatically updates the phone.
               </td>
             </tr>
             <tr>
-              <td width="50%">
+              <td>
                 <h2>Restart and Reset</h2>
                 Phones can be restarted or reset using SIP notify either via AMI or the CLI.
               </td>
-              <td width="50%">
+              <td>
                 <h2>AS Feature Events</h2>
                 Call Forward and Do Not Disturb synchronization for phones from other vendors.
               </td>
             </tr>
             <tr>
-              <td width="50%">
+              <td>
                 <h2>Trust Verification</h2>
                 Verify arbitrary SSL connections via a network service.
               </td>
-              <td width="50%">
+              <td>
                 <h2>Certificate Enrollment</h2>
                 Install an certificate signed by a local authority on to the phone.
               </td>
             </tr>
             <tr>
-              <td width="50%">
+              <td>
                 <h2>Malicious Call</h2>
                 Call can be identified as being malicious.
               </td>
-              <td width="50%">
+              <td>
                 <h2>Quality Reporting Tool</h2>
                 RTP call statistics are logged to the messages log and further information can be optionally gathered via XML service URL.
               </td>
             </tr>
             <tr>
-              <td width="50%">
+              <td>
                 <h2>CallBack</h2>
                 Schedule a notification when an previously called phone is no longer busy.
               </td>
-              <td width="50%">
+              <td>
                 <h2>Select and Join</h2>
                 Select and Join support required by the 7900 series to conference-in already established calls.
               </td>
             </tr>
             <tr>
-              <td width="50%">
+              <td>
                 <h2>Selective Auto-Answer</h2>
                 Make the phone auto-answer a call based on a dial-plan variable.
               </td>
-              <td width="50%">
+              <td>
                 <h2>Callback Number</h2>
                 Specify a different number to store in the phone's Received Calls history via a dial-plan variable.
               </td>

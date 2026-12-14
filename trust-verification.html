@@ -79,28 +79,28 @@
         <br>
         To enable use of TVS set &lt;<code class="tag">address</code>&gt; and &lt;<code class="tag">port</code>&gt; in <a href="sepmac-cnf-xml.html#TVS.member">SEPMAC.cnf.xml</a> and include a certificate with the <code class="literal">TVS</code> role in <code class="literal">ITLFile.tlv</code>. An archive containing the server and client utilities can be downloaded from the URL below.<br>
         <br>
-        <a href="https://github.com/usecallmanagernz/daemons/archive/v4.4.tar.gz" download><span class="icon">file_download</span> daemons-4.4.tar.gz</a> (28K) <span class="icon">event</span> 13/09/2026 <span class="icon">security</span> SHA256:58ed967d14ef221673a3b67daefa36bf1d27dfd7f4d05b8665746184caa89f3c.<br>
+        <a href="https://github.com/usecallmanagernz/daemons/archive/v5.0.tar.gz" download><span class="icon">file_download</span> daemons-5.0.tar.gz</a> (28K) <span class="icon">event</span> 14/12/2026 <span class="icon">security</span> SHA256:0d69b7a6d0177654307bf1b05f66092ba1da5fff1c68c23194c440d9e67b8e9a.<br>
         <br>
         <h2 id="tvsctl">tvsctl <a href="#tvsctl" title="Link">link</a></h2>
         The <code class="literal">tvsctl</code> utility is used to manage the database file used by <code class="literal">tvsd</code>. The following adds certificates used for <code class="literal">CCM</code> and <code class="literal">APP-SERVER</code> roles to a database file in <code class="literal">/var/lib/tvs</code>.<br>
         <br>
-        <code class="command-line"><span class="prompt">~/daemons-X.X$</span> sudo --user tvs ./tvsctl /var/lib/tvs/tvs.sqlite3 --add /etc/asterisk/keys/asterisk.pem \
-    --ccm
-<span class="prompt">~/daemons-X.X$</span> sudo --user tvs ./tvsctl /var/lib/tvs/tvs.sqlite3 --add /etc/apache2/ssl-certs/apache.pem \
-    --app-server</code>
+        <code class="command-line"><span class="prompt">~/daemons-X.X$</span> sudo --user tvs ./tvsctl add /etc/asterisk/keys/asterisk.pem --ccm \
+    /var/lib/tvs/tvs.sqlite3
+<span class="prompt">~/daemons-X.X$</span> sudo --user tvs ./tvsctl add /etc/apache2/ssl-certs/apache.pem --app-server \
+    /var/lib/tvs/tvs.sqlite3</code>
         <br>
-        Multiple roles can be assigned to a certificate and a optional TTL (time to live). If the certificate already exists in the database file the settings will be overwritten.<br>
+        Multiple roles can be assigned to a certificate and an optional TTL (time to live). If the certificate already exists in the database file the settings will be overwritten.<br>
         <br>
-        <code class="command-line"><span class="prompt">~/daemons-X.X$</span> sudo --user tvs ./tvsctl /var/lib/tvs/tvs.sqlite3 --add /etc/asterisk/keys/asterisk.pem \
-    --ccm --app-server --ttl 3600</code>
+        <code class="command-line"><span class="prompt">~/daemons-X.X$</span> sudo --user tvs ./tvsctl add /etc/asterisk/keys/asterisk.pem --ccm --tftp \
+    --ttl 3600 /var/lib/tvs/tvs.sqlite3</code>
         <br>
         Certificates can be removed from the database when no longer required. The certificate hash can be specified as prefix to match.<br>
         <br>
-        <code class="command-line"><span class="prompt">~/daemons-X.X$</span> sudo --user tvs ./tvsctl /var/lib/tvs/tvs.sqlite3 --remove 5dc2c141</code>
+        <code class="command-line"><span class="prompt">~/daemons-X.X$</span> sudo --user tvs ./tvsctl remove 5dc2c141 /var/lib/tvs/tvs.sqlite3</code>
         <br>
         A list of certificates and roles in the database file can be shown.<br>
         <br>
-        <code class="command-line"><span class="prompt">~/daemons-X.X$</span> ./tvsctl /var/lib/tvs/tvs.sqlite3 --list</code>
+        <code class="command-line"><span class="prompt">~/daemons-X.X$</span> sudo --user tvs ./tvsctl list /var/lib/tvs/tvs.sqlite3</code>
         <br>
         <h2 id="tvsd">tvsd <a href="#tvsd" title="Link">link</a></h2>
         The Trust Verification Service requires an RSA key and X509 certificate, if you already have a certificate that can be used instead. Otherwise a new certificate can be generated using <code class="literal">mkcert</code>. See <a href="device-security.html">Device Security</a> for more information.<br>
@@ -110,12 +110,12 @@
         <br>
         Add the TVS certificate to <code class="literal">ITLFile.tlv</code> using <code class="literal">tlvfile</code> and restart phones to have them download the new version.<br>
         <br>
-        <code class="command-line"><span class="prompt">~/certutils-X.X$</span> sudo ./tlvfile --build /var/lib/tftpboot/ITLFile.tlv --sast /etc/ssl/private/sast.pem \
+        <code class="command-line"><span class="prompt">~/certutils-X.X$</span> sudo ./tlvfile build /var/lib/tftpboot/ITLFile.tlv --sast /etc/ssl/private/sast.pem \
     --tvs /var/lib/tvs/tvs.pem ...</code>
         <br>
         Run the daemon by specifying the path to the database file and the certificate that has the <code class="literal">TVS</code> role. <code class="literal">INSTALL.md</code> has example instructions to run the daemon as a service.<br>
         <br>
-        <code class="command-line"><span class="prompt">~/daemons-X.X$</span> ./tvsd /var/lib/tvs/tvs.sqlite3 --tvs /var/lib/tvs/tvs.pem</code>
+        <code class="command-line"><span class="prompt">~/daemons-X.X$</span> ./tvsd --tvs /var/lib/tvs/tvs.pem /var/lib/tvs/tvs.sqlite3</code>
         <br>
         <b>7900</b> series only supports TLS version 1.0, to allow connections from those phones include the <code class="literal">tlsv1</code> option.<br>
         <br>

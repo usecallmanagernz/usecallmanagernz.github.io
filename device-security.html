@@ -79,7 +79,7 @@
         <br>
         An archive containing scripts to generate X509 certificates, build <code class="literal">.tlv</code> and <code class="literal">.sgn</code> files can be downloaded from the URL below.<br>
         <br>
-        <a href="https://github.com/usecallmanagernz/certutils/archive/v4.14.tar.gz" download><span class="icon">file_download</span> certutils-4.14.tar.gz</a> (19K) <span class="icon">event</span> 13/09/2026 <span class="icon">security</span> SHA256:a99c90f96cb04a2098af323705be58661416500db3f66340d57b7c2b44833c5f.<br>
+        <a href="https://github.com/usecallmanagernz/certutils/archive/v5.0.tar.gz" download><span class="icon">file_download</span> certutils-5.0.tar.gz</a> (20K) <span class="icon">event</span> 14/12/2026 <span class="icon">security</span> SHA256:fb31236d20dce2866beec101728cdee1a05074c0d93a2ec2db6cce8e7595f28e.<br>
         <br>
         <h2 id="mkcert">mkcert <a href="#mkcert" title="Link">link</a></h2>
         <code class="literal">mkcert</code> is basic script to generate RSA private keys and self-signed X509 certificates. If you already have certificates they can be used instead, commonName (<code class="literal">CN</code>), organizationName (<code class="literal">O</code>) and organizationalUnitName (<code class="literal">OU</code>) attributes are required. <b>Note:</b> When generating RSA keys the maximum supported size is <code class="literal">2048</code> bits and when generating EC keys the recommended curves are <code class="literal">secp256r1</code>, <code class="literal">secp384r1</code> or <code class="literal">secp521r1</code>.<br>
@@ -140,22 +140,22 @@
         <br>
         <b>1.</b> Create an <code class="literal">ITLFile.tlv</code> in the tftpboot provisioning directory, the certificate used to sign the <code class="literal">.tlv</code> file is automatically included as providing the <code class="literal">SAST</code> role.<br>
         <br>
-        <code class="command-line"><span class="prompt">~/certutils-X.X$</span> sudo ./tlvfile --build /var/lib/tftpboot/ITLFile.tlv --sast /etc/ssl/private/sast.pem \
+        <code class="command-line"><span class="prompt">~/certutils-X.X$</span> sudo ./tlvfile build /var/lib/tftpboot/ITLFile.tlv --sast /etc/ssl/private/sast.pem \
   --ccm /etc/asterisk/keys/asterisk.pem --app-server /etc/apache2/ssl-certs/apache.pem</code>
         <br>
         <b>2.</b> Optionally, the default <code class="literal">ITLFile.tlv</code> can be overridden using a file name based on the MAC address of the phone, eg: <code class="literal">ITLSEP58971ECC97C1.tlv</code>.<br>
         <br>
-        <code class="command-line"><span class="prompt">~/certutils-X.X$</span> sudo ./tlvfile --build /var/lib/tftpboot/ITLSEP58971ECC97C1.tlv --sast /etc/ssl/private/sast.pem \
+        <code class="command-line"><span class="prompt">~/certutils-X.X$</span> sudo ./tlvfile build /var/lib/tftpboot/ITLSEP58971ECC97C1.tlv --sast /etc/ssl/private/sast.pem \
   --ccm /etc/asterisk/keys/asterisk-1.pem --ccm /etc/asterisk/keys/asterisk-2.pem --filename ITLFile.tlv</code>
         <br>
         <b>3.</b> Optionally, additional certificates can be included using a file name based on the MAC address of the phone, eg: <code class="literal">CTLSEP58971ECC97C1.tlv</code>.<br>
         <br>
-        <code class="command-line"><span class="prompt">~/certutils-X.X$</span> sudo ./tlvfile --build /var/lib/tftpboot/CTLSEP58971ECC97C1.tlv --sast /etc/ssl/private/sast.pem \
+        <code class="command-line"><span class="prompt">~/certutils-X.X$</span> sudo ./tlvfile build /var/lib/tftpboot/CTLSEP58971ECC97C1.tlv --sast /etc/ssl/private/sast.pem \
   --app-server /etc/apache2/ssl-certs/apache-1.pem --app-server /etc/apache2/ssl-certs/apache-2.pem --filename CTLFile.tlv</code>
         <br>
         <b>4.</b> Optionally, use HTTPS provisioning for SEPMAC.cnf.xml and signing for the other configuration files. <b>Note</b>: the certificate used to verify the HTTPS connection must use an EC (Elliptic Curve) key and have a version of <code class="literal">1.1</code>.<br>
         <br>
-        <code class="command-line"><span class="prompt">~/certutils-X.X$</span> sudo ./tlvfile --build /var/lib/tftpboot/ITLFile.tlv --version 1.1 --sast /etc/ssl/private/sast.pem \
+        <code class="command-line"><span class="prompt">~/certutils-X.X$</span> sudo ./tlvfile build /var/lib/tftpboot/ITLFile.tlv --version 1.1 --sast /etc/ssl/private/sast.pem \
   --ccm /etc/asterisk/keys/asterisk.pem --tftp /etc/apache2/ssl-certs/apache-ec.pem</code>
         <br>
         <b>5.</b> Enable SIP-TLS mode by setting &lt;<code class="tag">transportLayerProtocol</code>&gt; to <code class="literal">3</code> and setting &lt;<code class="tag">deviceSecurityMode</code>&gt; to either <code class="literal">2</code> (Authenticated) or <code class="literal">3</code> (Encrypted) in <a href="sepmac-cnf-xml.html">SEPMAC.cnf.xml</a>. Optionally, any XML services can be configured to use HTTPS.<br>
@@ -172,35 +172,35 @@
         <br>
         <b>1.</b> Sign SEPMAC.cnf.xml, soft-key and dial-plan files.<br>
         <br>
-        <code class="command-line"><span class="prompt">~/certutils-X.X$</span> sudo ./sgnfile --build /var/lib/tftpboot/SEP58971ECC97C1.cnf.xml --tftp /etc/asterisk/keys/asterisk.pem
-<span class="prompt">~/certutils-X.X$</span> sudo ./sgnfile --build /var/lib/tftpboot/SoftKeys.xml --tftp /etc/asterisk/keys/asterisk.pem
-<span class="prompt">~/certutils-X.X$</span> sudo ./sgnfile --build /var/lib/tftpboot/DialTemplate.xml --tftp /etc/asterisk/keys/asterisk.pem</code>
+        <code class="command-line"><span class="prompt">~/certutils-X.X$</span> sudo ./sgnfile sign /var/lib/tftpboot/SEP58971ECC97C1.cnf.xml --tftp /etc/asterisk/keys/asterisk.pem
+<span class="prompt">~/certutils-X.X$</span> sudo ./sgnfile sign /var/lib/tftpboot/SoftKeys.xml --tftp /etc/asterisk/keys/asterisk.pem
+<span class="prompt">~/certutils-X.X$</span> sudo ./sgnfile sign /var/lib/tftpboot/DialTemplate.xml --tftp /etc/asterisk/keys/asterisk.pem</code>
         <br>
         <b>2.</b> Sign network and user locale files.<br>
         <br>
-        <code class="command-line"><span class="prompt">~/certutils-X.X$</span> sudo ./sgnfile --build /var/lib/tftpboot/New_Zealand/g3-tones.xml --tftp /etc/asterisk/keys/asterisk.pem \
+        <code class="command-line"><span class="prompt">~/certutils-X.X$</span> sudo ./sgnfile sign /var/lib/tftpboot/New_Zealand/g3-tones.xml --tftp /etc/asterisk/keys/asterisk.pem \
   --filename New_Zealand/g3-tones.xml.sgn
-<span class="prompt">~/certutils-X.X$</span> sudo ./sgnfile --build /var/lib/tftpboot/New_Zealand/mk-sip.jar --tftp /etc/asterisk/keys/asterisk.pem \
+<span class="prompt">~/certutils-X.X$</span> sudo ./sgnfile sign /var/lib/tftpboot/New_Zealand/mk-sip.jar --tftp /etc/asterisk/keys/asterisk.pem \
   --filename New_Zealand/mk-sip.jar.sgn</code>
         <br>
         <b>3.</b> Sign ring-tones (optional).<br>
         <br>
-        <code class="command-line"><span class="prompt">~/certutils-X.X$</span> sudo ./sgnfile --build /var/lib/tftpboot/Ringlist.xml --tftp /etc/asterisk/keys/asterisk.pem
-<span class="prompt">~/certutils-X.X$</span> sudo ./sgnfile --build /var/lib/tftpboot/Old_Telephone.raw --tftp /etc/asterisk/keys/asterisk.pem</code>
+        <code class="command-line"><span class="prompt">~/certutils-X.X$</span> sudo ./sgnfile sign /var/lib/tftpboot/Ringlist.xml --tftp /etc/asterisk/keys/asterisk.pem
+<span class="prompt">~/certutils-X.X$</span> sudo ./sgnfile sign /var/lib/tftpboot/Old_Telephone.raw --tftp /etc/asterisk/keys/asterisk.pem</code>
         <br>
         <b>4.</b> Sign background images (optional).<br>
         <br>
-        <code class="command-line"><span class="prompt">~/certutils-X.X$</span> sudo ./sgnfile --build /var/lib/tftpboot/Desktops/320x196x4/List.xml --tftp /etc/asterisk/keys/asterisk.pem \
+        <code class="command-line"><span class="prompt">~/certutils-X.X$</span> sudo ./sgnfile sign /var/lib/tftpboot/Desktops/320x196x4/List.xml --tftp /etc/asterisk/keys/asterisk.pem \
   --filename Desktops/320x196x4/List.xml.sgn
-<span class="prompt">~/certutils-X.X$</span> sudo ./sgnfile --build /var/lib/tftpboot/Desktops/320x196x4/Logo.png --tftp /etc/asterisk/keys/asterisk.pem \
+<span class="prompt">~/certutils-X.X$</span> sudo ./sgnfile sign /var/lib/tftpboot/Desktops/320x196x4/Logo.png --tftp /etc/asterisk/keys/asterisk.pem \
   --filename Desktops/320x196x4/Logo.png.sgn
-<span class="prompt">~/certutils-X.X$</span> sudo ./sgnfile --build /var/lib/tftpboot/Desktops/320x196x4/Logo_Preview.png --tftp /etc/asterisk/keys/asterisk.pem \
+<span class="prompt">~/certutils-X.X$</span> sudo ./sgnfile sign /var/lib/tftpboot/Desktops/320x196x4/Logo_Preview.png --tftp /etc/asterisk/keys/asterisk.pem \
   --filename Desktops/320x196x4/Logo_Preview.png.sgn</code>
         <br>
         <h2 id="enccnf">enccnf <a href="#enccnf" title="Link">link</a></h2>
         <code class="literal">enccnf</code> is used to build or parse <code class="literal">.enc.sgn</code> files which is an encrypted SEPMAC.cnf.xml phone configuration file that has a signature from a certificate with the <code class="literal">TFTP</code> role. The public key from the phone's MIC or LSC is used to encrypt the file, see <a href="certificate-enrollment.html">Certificate Enrollment</a> for more information. <b>Note</b>: <code class="literal">enccnf</code> will delete the <code class="literal">.cnf.xml</code> file after creating the <code class="literal">.sgn</code> and <code class="literal">.enc.sgn</code> file.<br>
         <br>
-        <code class="command-line"><span class="prompt">~/certutils-X.X$</span> sudo ./enccnf --build /var/lib/tfptboot/SEP58971ECC97C1.cnf.xml --tftp /etc/asterisk/keys/asterisk.pem \
+        <code class="command-line"><span class="prompt">~/certutils-X.X$</span> sudo ./enccnf encrypt /var/lib/tfptboot/SEP58971ECC97C1.cnf.xml --tftp /etc/asterisk/keys/asterisk.pem \
   --certificate /var/lib/capf/SEP58971ECC97C1.pem</code>
       </article>
     </main>
