@@ -2451,7 +2451,7 @@
         <code class="prettify lang-xml">    &lt;powerOffWhenCharging&gt;0&lt;/powerOffWhenCharging&gt;</code>
         <br>
         <h2 id="vendorConfig.actionButtonFunction">actionButtonFunction <a href="#vendorConfig.actionButtonFunction" title="Link">link</a></h2>
-        Determines the function of the action button. <b>98xx</b> model only.<br>
+        How the action button functions when pressed. <b>9800</b> series only.<br>
         <br>
         <table>
           <tbody>
@@ -2469,21 +2469,17 @@
         <code class="prettify lang-xml">    &lt;actionButtonFunction&gt;0&lt;/actionButtonFunction&gt;</code>
         <br>
         <h2 id="vendorConfig.actionButtonServiceDestination">actionButtonServiceDestination <a href="#vendorConfig.actionButtonServiceDestination" title="Link">link</a></h2>
-        Specify the destination for the action button service. <b>98xx</b> model only.<br>
-        <br>
-      
+        Specifies the destination used by the action button. <b>9800</b> series only.<br>
         <br>
         <code class="prettify lang-xml">    &lt;actionButtonServiceDestination&gt;URL/Number&lt;/actionButtonServiceDestination&gt;</code>
         <br>
         <h2 id="vendorConfig.actionButtonServiceName">actionButtonServiceName <a href="#vendorConfig.actionButtonServiceName" title="Link">link</a></h2>
-        Specify the name for the action button. <b>98xx</b> model only.<br>
-        <br>
-      
+        Specifies the name for the action button. <b>9800</b> series only.<br>
         <br>
         <code class="prettify lang-xml">    &lt;actionButtonServiceName&gt;NAME&lt;/actionButtonServiceName&gt;</code>
         <br>
         <h2 id="vendorConfig.serviceTrigger">serviceTrigger <a href="#vendorConfig.serviceTrigger" title="Link">link</a></h2>
-        Determines the method to trigger the action button. <b>98xx</b> model only.<br>
+        Specifies the method to trigger the action button. <b>9800</b> series only.<br>
         <br>
         <table>
           <tbody>
@@ -2499,6 +2495,11 @@
         </table>
         <br>
         <code class="prettify lang-xml">    &lt;serviceTrigger&gt;0&lt;/serviceTrigger&gt;</code>
+        <br>
+        <h2 id="vendorConfig.dialOutDelay">dialOutDelay <a href="#vendorConfig.dialOutDelay" title="Link">link</a></h2>
+        Specifies the delay in seconds between the action button being triggered and the phone performing the action, from <code class="literal">0</code> to <code class="literal">30</code>. A value of <code class="literal">0</code> performs the action immediately. The default is <code class="literal">5</code>. <b>9800</b> series only.<br>
+        <br>
+        <code class="prettify lang-xml">    &lt;dialOutDelay&gt;5&lt;/dialOutDelay&gt;</code>
         <br>
         <code class="prettify lang-xml">  &lt;/vendorConfig&gt;
   &lt;addOnModules&gt;</code>
