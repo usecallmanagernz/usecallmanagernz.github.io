@@ -85,10 +85,10 @@
 exten =&gt; _X.,1,NoOp(Call Forward: ${SIPPEER(${CHANNEL(peername)},callforward)})
 
 ; Set call forwarding target
-exten =&gt; _X.,1,Set(SIPPEER(${CHANNEL(peername)},callforward)=${TARGET});
+exten =&gt; _X.,1,Set(SIPPEER(${CHANNEL(peername)},callforward)=${TARGET})
 
 ; Clear call forwarding target
-exten =&gt; _X.,1,Set(SIPPEER(${CHANNEL(peername)},callforward)=);</code>
+exten =&gt; _X.,1,Set(SIPPEER(${CHANNEL(peername)},callforward)=)</code>
         <br>
         <h2 id="donotdisturb">donotdisturb <a href="#donotdisturb" title="Link">link</a></h2>
         Whether the phone has set do not disturb or not.<br>
@@ -97,10 +97,10 @@ exten =&gt; _X.,1,Set(SIPPEER(${CHANNEL(peername)},callforward)=);</code>
 exten =&gt; _X.,1,NoOp(Do Not Disturb: ${SIPPEER(${CHANNEL(peername)},donotdisturb)})
 
 ; Enables do not disturb
-exten =&gt; _X.,1,Set(SIPPEER(${CHANNEL(peername)},donotdisturb)=yes);
+exten =&gt; _X.,1,Set(SIPPEER(${CHANNEL(peername)},donotdisturb)=yes)
 
 ; Disables do not disutrb
-exten =&gt; _X.,1,Set(SIPPEER(${CHANNEL(peername)},donotdisturb)=no);</code>
+exten =&gt; _X.,1,Set(SIPPEER(${CHANNEL(peername)},donotdisturb)=no)</code>
         <br>
         <h2 id="huntgroup">huntgroup <a href="#huntgroup" title="Link">link</a></h2>
         Whether the phone has logged into the hunt-group.<br>
@@ -109,10 +109,10 @@ exten =&gt; _X.,1,Set(SIPPEER(${CHANNEL(peername)},donotdisturb)=no);</code>
 exten =&gt; _X.,1,NoOp(Hunt Group Login: ${SIPPEER(${CHANNEL(peername)},huntgroup)})
 
 ; Login to hunt group
-exten =&gt; _X.,1,Set(SIPPEER(${CHANNEL(peername)},huntgroup)=yes);
+exten =&gt; _X.,1,Set(SIPPEER(${CHANNEL(peername)},huntgroup)=yes)
 
 ; Logout from hunt group
-exten =&gt; _X.,1,Set(SIPPEER(${CHANNEL(peername)},huntgroup)=no);</code>
+exten =&gt; _X.,1,Set(SIPPEER(${CHANNEL(peername)},huntgroup)=no)</code>
         <br>
         <h2 id="vmexten">vmexten <a href="#vmexten" title="Link">link</a></h2>
         The <code class="literal">vmexten</code> configured for the phone. <b>Note</b>: this item is read-only.<br>

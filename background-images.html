@@ -75,9 +75,18 @@
       </nav>
       <article>
         <h1>Background Images</h1>
-        The list of available background images is specified in a file called <code class="literal">List.xml</code> in a <b>Desktops/<i>WIDTH</i>x<i>HEIGHT</i>x<i>DEPTH</i></b> directory that the phone downloads from the provisioning server. The width, height and depth are determined by the capabilities of the phone's display. A maximum of <code class="literal">50</code> &lt;<code class="tag">ImageItem</code>&gt; entries can be specified.<br>
+        The list of available background images is specified in a file called <code class="literal">List.xml</code> in a directory that the phone downloads from the provisioning server. The width, height and depth are determined by the capabilities of the phone's display. A maximum of <code class="literal">50</code> &lt;<code class="tag">ImageItem</code>&gt; entries can be specified.<br>
         <br>
-        <code class="prettify lang-xml">&lt;CiscoIPPhoneImageList&gt;</code>
+        <code class="prettify lang-xml">&lt;CiscoIPPhoneImageList version="1.0"&gt;</code>
+        <br>
+        <table>
+          <tbody>
+            <tr>
+              <td><b>version</b>
+              <td>The version number of the file, the major version number must be incremented every time the file changes otherwise the phone may not display the new list. <b>9800</b> series only.</td>
+             </tr>
+          </tbody>
+        </table>
         <br>
         <h2 id="ImageItem">ImageItem <a href="#ImageItem" title="Link">link</a></h2>
         Defines a user-selectable background image. Both full-size and thumbnail images must be in PNG format. <b>Note</b>: while <code class="literal">TFTP</code> is the only valid scheme that can be specified, the phone will automatically use <a href="http-provisioning.html">HTTP</a> provisioning if enabled.<br>
@@ -85,17 +94,42 @@
         <table>
           <tbody>
             <tr>
+              <td><b>Name</b></td>
+              <td>Name to display next to the preview image or <code class="literal">logo</code> to specify an image to show on top of the wallpaper. <b>9800</b> series only.</td>
+            </tr>
+            <tr>
               <td><b>Image</b></td>
-              <td>The preview image to display when previewing the list of available background images.</td>
+              <td>
+                <table>
+                  <tbody>
+                    <tr>
+                      <td><b>7900</b>, <b>8800</b> and <b>9900</b> series</td>
+                      <td>The preview image to display when previewing the list of available background images.</td>
+                    </tr>
+                    <tr>
+                      <td><b>8900</b> series</td>
+                      <td>The full-size image to download.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td><b>Thumbnail</b></td>
+              <td>The preview image to display when previewing the list of available background images. <b>9800</b> series only.</td>
             </tr>
             <tr>
               <td><b>URL</b></td>
-              <td>The full-size image to download.</td>
+              <td>The full-size image to download. <b>7900</b>, <b>8800</b> and <b>9900</b> series only.</td>
+            </tr>
+            <tr>
+              <td><b>Theme</b></td>
+              <td>Which theme to use for the user interface, either <code class="literal">light</code> or <code class="literal">dark</code>. <b>9800</b> series only.</td>
             </tr>
           </tbody>
         </table>
         <br>
-        <code class="prettify lang-xml">  &lt;ImageItem Image=&quot;TFTP:Desktops/<i>WIDTH</i>x<i>HEIGHT</i>x<i>DEPTH</i>/<i>PREVIEW.png</i>&quot; URL=&quot;TFTP:Desktops/<i>WIDTH</i>x<i>HEIGHT</i>x<i>DEPTH</i>/<i>IMAGE.png</i>&quot; /&gt;
+        <code class="prettify lang-xml">  &lt;ImageItem Name=&quot;<i>NAME</i>&quot; Image=&quot;TFTP:<i>DIRECTORY</i>/<i>IMAGE.png</i>&quot; URL=&quot;TFTP:<i>DIRECTORY</i>/<i>IMAGE.png</i>&quot; Theme=&quot;<i>THEME</i>&quot;/&gt;
   ...
 &lt;/CiscoIPPhoneImageList&gt;</code>
         <br>
@@ -194,6 +228,36 @@
               <td>111</td>
               <td class="vertical-rule">Desktops/640x480x24</td>
             </tr>
+            <tr>
+              <td>9851</td>
+              <td class="vertical-rule">Color</td>
+              <td class="vertical-rule">480</td>
+              <td>240</td>
+              <td>24</td>
+              <td class="vertical-rule">100</td>
+              <td>56</td>
+              <td class="vertical-rule">Desktops/DP-9851</td>
+            </tr>
+            <tr>
+              <td>9861</td>
+              <td class="vertical-rule">Color</td>
+              <td class="vertical-rule">800</td>
+              <td>480</td>
+              <td>24</td>
+              <td class="vertical-rule">150</td>
+              <td>90</td>
+              <td class="vertical-rule">Desktops/DP-9861</td>
+            </tr>
+            <tr>
+              <td>9871</td>
+              <td class="vertical-rule">Color</td>
+              <td class="vertical-rule">1280</td>
+              <td>720</td>
+              <td>24</td>
+              <td class="vertical-rule">228</td>
+              <td>128</td>
+              <td class="vertical-rule">Desktops/DP-9871</td>
+            </tr>
           </tbody>
         </table>
         <br>
@@ -225,6 +289,14 @@
               <td>480</td>
               <td>24</td>
               <td class="vertical-rule">Desktops/320x480x24</td>
+            </tr>
+            <tr>
+              <td>DP-9800-KEM</td>
+              <td class="vertical-rule">Color</td>
+              <td class="vertical-rule">480</td>
+              <td>800</td>
+              <td>24</td>
+              <td class="vertical-rule">Desktops/480x800x24</td>
             </tr>
           </tbody>
         </table>

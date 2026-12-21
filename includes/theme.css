@@ -178,6 +178,7 @@ main > article table {
 
 main > article table tr td {
     padding: 3px 15px 3px 0px;
+    vertical-align: top;
 }
 
 main > article table tr td.vertical-rule {
