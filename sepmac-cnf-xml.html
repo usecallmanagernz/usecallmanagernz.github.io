@@ -541,7 +541,7 @@
               <td>Enabled (Not User Modifiable)</td>
             </tr>
             <tr>
-              <td colspan="8"><b>6900</b>, <b>9800</b> and <b>9900</b> series</td>
+              <td colspan="8"><b>6900</b>, <b>8900</b> and <b>9900</b> series</td>
             </tr>
             <tr>
               <td><b>0</b> or <b>1</b></td>
@@ -551,7 +551,7 @@
               <td colspan="4"></td>
             </tr>
             <tr>
-              <td colspan="8"><b>7800</b> and <b>8800</b> series</td>
+              <td colspan="8"><b>7800</b>, <b>8800</b> and <b>9800</b> series</td>
             </tr>
             <tr>
               <td><b>0</b></td>
@@ -584,7 +584,7 @@
               <td>Enabled (Not User Modifiable)</td>
             </tr>
             <tr>
-              <td colspan="8"><b>6900</b>, <b>9800</b> and <b>9900</b> series</td>
+              <td colspan="8"><b>6900</b>, <b>8900</b> and <b>9900</b> series</td>
             </tr>
             <tr>
               <td><b>0</b> or <b>1</b></td>
@@ -594,7 +594,7 @@
               <td colspan="4"></td>
             </tr>
             <tr>
-              <td colspan="8"><b>7800</b> and <b>8800</b> series</td>
+              <td colspan="8"><b>7800</b>, <b>8800</b> and <b>9800</b> series</td>
             </tr>
             <tr>
               <td><b>0</b></td>
@@ -872,7 +872,7 @@
               <td>Enabled (Not User Modifiable)</td>
             </tr>
             <tr>
-              <td colspan="8"><b>6900</b>, <b>9800</b> and <b>9900</b> series</td>
+              <td colspan="8"><b>6900</b>, <b>8900</b> and <b>9900</b> series</td>
             </tr>
             <tr>
               <td><b>0</b> or <b>1</b></td>
@@ -882,7 +882,7 @@
               <td colspan="4"></td>
             </tr>
             <tr>
-              <td colspan="8"><b>7800</b> and <b>8800</b> series</td>
+              <td colspan="8"><b>7800</b>, <b>8800</b> and <b>9800</b> series</td>
             </tr>
             <tr>
               <td><b>0</b></td>
@@ -1157,7 +1157,7 @@
               <td>Enabled (Not User Modifiable)</td>
             </tr>
             <tr>
-              <td colspan="2"><b>6900</b>, <b>9800</b> and <b>9900</b> series</td>
+              <td colspan="2"><b>6900</b>, <b>8900</b> and <b>9900</b> series</td>
             </tr>
             <tr>
               <td><b>0</b> or <b>1</b></td>
@@ -1166,7 +1166,7 @@
               <td>Enabled</td>
             </tr>
             <tr>
-              <td colspan="2"><b>7800</b> and <b>8800</b> series</td>
+              <td colspan="2"><b>7800</b>, <b>8800</b> and <b>9800</b> series</td>
             </tr>
             <tr>
               <td><b>0</b></td>
@@ -1186,13 +1186,13 @@
         <code class="prettify lang-xml">  &lt;loadInformation&gt;<i>LOADS FILE</i>&lt;/loadInformation&gt;</code>
         <br>
         <h2 id="inactiveLoadInformation">inactiveLoadInformation <a href="#inactiveLoadInformation" title="Link">link</a></h2>
-        Name of the inactive firmware load file without the <code class="literal">.loads</code> file extension. Allows the phone to revert to using this load without having to re-download firmware, <b>8800</b>, <b>9800</b> and <b>9900</b> series only.<br>
+        Name of the inactive firmware load file without the <code class="literal">.loads</code> file extension. Allows the phone to revert to using this load without having to re-download firmware, <b>8800</b>, <b>8900</b>, <b>9800</b> and <b>9900</b> series only.<br>
         <br>
         <code class="prettify lang-xml">  &lt;inactiveLoadInformation&gt;<i>LOADS FILE</i>&lt;/inactiveLoadInformation&gt;
   &lt;vendorConfig&gt;</code>
         <br>
         <h2 id="vendorConfig.defaultWallpaperFile">defaultWallpaperFile <a href="#vendorConfig.defaultWallpaperFile" title="Link">link</a></h2>
-        Default background image for the phone, the file must be located in the directory the phone uses for user selecable background images and &lt;<code class="tag">backgroundImageAccess</code>&gt; must also be set to <code class="literal">false</code>.  <b>8800</b>, <b>9800</b> and <b>9900</b> series only. See <a href="background-images.html">Background Images</a> for directory and image size.<br>
+        Default background image for the phone, the file must be located in the directory the phone uses for user selecable background images and &lt;<code class="tag">backgroundImageAccess</code>&gt; must also be set to <code class="literal">false</code>.  <b>8800</b>, <b>8900</b> and <b>9900</b> series only. See <a href="background-images.html">Background Images</a> for directory and image size.<br>
         <br>
         <code class="prettify lang-xml">    &lt;defaultWallpaperFile&gt;<i>FILE</i>&lt;defaultWallpaperFile&gt;</code>
         <br>
@@ -1363,7 +1363,7 @@
         <code class="prettify lang-xml">    &lt;separateMute&gt;0&lt;/separateMute&gt;</code>
         <br>
         <h2 id="vendorConfig.hideVideoByDefault">hideVideoByDefault <a href="#vendorConfig.hideVideoByDefault" title="Link">link</a></h2>
-        Hide the video window by default. Video from the phone's camera will still be transmitted. <b>9800</b> and <b>9900</b> series only.<br>
+        Hide the video window by default. Video from the phone's camera will still be transmitted. <b>8845</b>, <b>8865</b> and <b>8875</b> models, <b>8900</b> and <b>9900</b> series only.<br>
         <br>
         <table>
           <tbody>
@@ -1496,7 +1496,7 @@
         <code class="prettify lang-xml">    &lt;displayRefreshRate&gt;0&lt;/displayRefreshRate&gt;</code>
         <br>
         <h2 id="vendorConfig.daysDisplayNotActive">daysDisplayNotActive <a href="#vendorConfig.daysDisplayNotActive" title="Link">link</a></h2>
-        Comma separated list of days that the phone's display is not active and will be automatically turned off after the time specified by &lt;<code class="tag">displayIdleTimeout</code>&gt; has elapsed.<br>
+        Comma separated list of days that the phone's display is not active and will be automatically turned off after the time specified by &lt;<code class="tag">displayIdleTimeout</code>&gt; has elapsed. <b>7900</b>, <b>8800</b> and <b>8900</b> series only.<br>
         <br>
         <table>
           <tbody>
@@ -1522,22 +1522,22 @@
         <code class="prettify lang-xml">    &lt;daysDisplayNotActive&gt;1,7&lt;/daysDisplayNotActive&gt;</code>
         <br>
         <h2 id="vendorConfig.displayOnTime">displayOnTime <a href="#vendorConfig.displayOnTime" title="Link">link</a></h2>
-        Time in HH:MM format to automatically turn on the phone display.<br>
+        Time in HH:MM format to automatically turn on the phone display. <b>7900</b>, <b>8800</b> and <b>8900</b> series only.<br>
         <br>
         <code class="prettify lang-xml">    &lt;displayOnTime&gt;08:00&lt;/displayOnTime&gt;</code>
         <br>
         <h2 id="vendorConfig.displayOnDuration">displayOnDuration <a href="#vendorConfig.displayOnDuration" title="Link">link</a></h2>
-        Time duration in HH:MM format to automatically turn off the phone display after it was turned on.<br>
+        Time duration in HH:MM format to automatically turn off the phone display after it was turned on. <b>7900</b>, <b>8800</b> and <b>8900</b> series only.<br>
         <br>
         <code class="prettify lang-xml">    &lt;displayOnDuration&gt;10:00&lt;/displayOnDuration&gt;</code>
         <br>
         <h2 id="vendorConfig.displayIdleTimeout">displayIdleTimeout <a href="#vendorConfig.displayIdleTimeout" title="Link">link</a></h2>
-        Timeout in HH:MM format to automatically turn off phone display if outside the time specified by &lt;<code class="tag">daysDisplayNotActive</code>&gt;, &lt;<code class="tag">displayOnTime</code>&gt; and &lt;<code class="tag">displayOnTimeout</code>&gt;.<br>
+        Timeout in HH:MM format to automatically turn off phone display if outside the time specified by &lt;<code class="tag">daysDisplayNotActive</code>&gt;, &lt;<code class="tag">displayOnTime</code>&gt; and &lt;<code class="tag">displayOnTimeout</code>&gt;. <b>7900</b>, <b>8800</b> and <b>8900</b> series only.<br>
         <br>
         <code class="prettify lang-xml">    &lt;displayIdleTimeout&gt;00:10&lt;/displayIdleTimeout&gt;</code>
         <br>
         <h2 id="vendorConfig.displayOnWhenIncomingCall">displayOnWhenIncomingCall <a href="#vendorConfig.displayOnWhenIncomingCall" title="Link">link</a></h2>
-        Automatically turn on display when there is an incoming call and outside the time specified by &lt;<code class="tag">daysDisplayNotActive</code>&gt;, &lt;<code class="tag">displayOnTime</code>&gt; and &lt;<code class="tag">displayOnDuration</code>&gt;.<br>
+        Automatically turn on display when there is an incoming call and outside the time specified by &lt;<code class="tag">daysDisplayNotActive</code>&gt;, &lt;<code class="tag">displayOnTime</code>&gt; and &lt;<code class="tag">displayOnDuration</code>&gt;. <b>7900</b>, <b>8800</b> and <b>8900</b> series only.<br>
         <br>
         <table>
           <tbody>
@@ -1553,27 +1553,27 @@
         <code class="prettify lang-xml">    &lt;displayOnWhenIncomingCall&gt;1&lt;/displayOnWhenIncomingCall&gt;</code>
         <br>
         <h2 id="vendorConfig.daysBacklightNotActive">daysBacklightNotActive <a href="#vendorConfig.daysBacklightNotActive" title="Link">link</a></h2>
-        Comma separated list of days that the phone's backlight is not active and will be automatically turned off after the time specified by &lt;<code class="tag">backlightIdleTimeout</code>&gt; has elapsed. See &lt;<code class="tag">daysDisplayNotActive</code>&gt; for examples.<br>
+        Comma separated list of days that the phone's backlight is not active and will be automatically turned off after the time specified by &lt;<code class="tag">backlightIdleTimeout</code>&gt; has elapsed. See &lt;<code class="tag">daysDisplayNotActive</code>&gt; for examples. <b>7800</b> series only.<br>
         <br>
         <code class="prettify lang-xml">    &lt;daysBacklightNotActive&gt;1,7&lt;/daysBacklightNotActive&gt;</code>
         <br>
         <h2 id="vendorConfig.backlightOnTime">backlightOnTime <a href="#vendorConfig.backlightOnTime" title="Link">link</a></h2>
-        Time in HH:MM format to automatically turn on the phone backlight.<br>
+        Time in HH:MM format to automatically turn on the phone backlight. <b>7800</b> series only.<br>
         <br>
         <code class="prettify lang-xml">    &lt;backlightOnTime&gt;08:00&lt;/backlightOnTime&gt;</code>
         <br>
         <h2 id="vendorConfig.backlightOnDuration">backlightOnDuration <a href="#vendorConfig.backlightOnDuration" title="Link">link</a></h2>
-        Time duration in HH:MM format to automatically turn off the phone backlight after it was turned on.<br>
+        Time duration in HH:MM format to automatically turn off the phone backlight after it was turned on. <b>7800</b> series only.<br>
         <br>
         <code class="prettify lang-xml">    &lt;backlightOnDuration&gt;10:00&lt;/backlightOnDuration&gt;</code>
         <br>
         <h2 id="vendorConfig.backlightOnIdleTimeout">backlightOnIdleTimeout <a href="#vendorConfig.backlightOnIdleTimeout" title="Link">link</a></h2>
-        Timeout in HH:MM format to automatically turn off phone backlight if outside the time specified by &lt;<code class="tag">daysBacklightNotActive</code>&gt;, &lt;<code class="tag">backlightOnTime</code>&gt; and &lt;<code class="tag">backlightOnTimeout</code>&gt;.<br>
+        Timeout in HH:MM format to automatically turn off phone backlight if outside the time specified by &lt;<code class="tag">daysBacklightNotActive</code>&gt;, &lt;<code class="tag">backlightOnTime</code>&gt; and &lt;<code class="tag">backlightOnTimeout</code>&gt;. <b>7800</b> series only.<br>
         <br>
         <code class="prettify lang-xml">    &lt;backlightIdleTimeout&gt;00:10&lt;/backlightIdleTimeout&gt;</code>
         <br>
         <h2 id="vendorConfig.backlightOnWhenIncomingCall">backlightOnWhenIncomingCall <a href="#vendorConfig.backlightOnWhenIncomingCall" title="Link">link</a></h2>
-        Automatically turn on backlight when there is an incoming call and outside the time specified by &lt;<code class="tag">daysBacklightNotActive</code>&gt;, &lt;<code class="tag">backlightOnTime</code>&gt; and &lt;<code class="tag">backlightOnDuration</code>&gt;. See &lt;<code class="tag">backlightOnWhenIncomingCall</code>&gt; for examples.<br>
+        Automatically turn on backlight when there is an incoming call and outside the time specified by &lt;<code class="tag">daysBacklightNotActive</code>&gt;, &lt;<code class="tag">backlightOnTime</code>&gt; and &lt;<code class="tag">backlightOnDuration</code>&gt;. See &lt;<code class="tag">backlightOnWhenIncomingCall</code>&gt; for examples. <b>7800</b> series only.<br>
         <br>
         <code class="prettify lang-xml">    &lt;backlightOnWhenIncomingCall&gt;1&lt;/backlightOnWhenIncomingCall&gt;</code>
         <br>
